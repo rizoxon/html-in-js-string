@@ -1,0 +1,119 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "html.in.strings",
+  "injectionSelector": "L:source.js -comment -string, L:source.ts -comment -string, L:source.jsx -comment -string, L:source.tsx -comment -string",
+  "patterns": [
+    {
+      "comment": "Template literals with HTML content",
+      "begin": "(`)(\\s*)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.js"
+        }
+      },
+      "end": "(`)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.js"
+        }
+      },
+      "name": "string.template.js",
+      "patterns": [
+        {
+          "comment": "Template literal interpolations ${...}",
+          "begin": "(\\$)(\\{)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.template-expression.begin.js"
+            },
+            "2": {
+              "name": "punctuation.definition.template-expression.begin.js"
+            }
+          },
+          "end": "(\\})",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.template-expression.end.js"
+            }
+          },
+          "name": "meta.template.expression.js",
+          "contentName": "source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        },
+        {
+          "comment": "HTML content detection and highlighting",
+          "begin": "(?=\\s*<[a-zA-Z!/?])",
+          "end": "(?=`|\\$\\{)",
+          "name": "meta.embedded.html.js",
+          "contentName": "text.html.basic",
+          "patterns": [
+            {
+              "include": "text.html.basic"
+            }
+          ]
+        },
+        {
+          "comment": "Regular template literal content",
+          "match": "[^`$\\\\]+|\\\\.|\\$(?!\\{)",
+          "name": "string.template.js"
+        }
+      ]
+    },
+    {
+      "comment": "Double-quoted strings with HTML",
+      "begin": "(\")(?=\\s*<[a-zA-Z!/?])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.js"
+        }
+      },
+      "end": "(\")",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.js"
+        }
+      },
+      "name": "string.quoted.double.js",
+      "contentName": "text.html.basic",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.js"
+        },
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    {
+      "comment": "Single-quoted strings with HTML",
+      "begin": "(')(?=\\s*<[a-zA-Z!/?])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.js"
+        }
+      },
+      "end": "(')",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.js"
+        }
+      },
+      "name": "string.quoted.single.js",
+      "contentName": "text.html.basic",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.js"
+        },
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    }
+  ]
+}
